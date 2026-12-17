@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사부작 | AI 올인원 학습 기록</title>
+  <meta name="description" content="사부작, 사부작 맨날 뭐 하냐구요? AI 올인원 과정에서 쌓아 가는 작은 걸음들의 기록.">
+  <link rel="icon" type="image/webp" href="images/stage-2.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@200;300;400;500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/content.js"></script>
+  <script defer src="js/form.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header" id="top">
+    <div class="header-bar wrap">
+      <a class="logo" href="#top">사부작<small>SABUJAK</small></a>
+      <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+        <ul class="nav-list">
+          <li><a href="#about">소개</a></li>
+          <li><a href="#growth">성장 기록</a></li>
+          <li><a href="#skills">기술</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#contact">문의</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">다크 모드</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap" id="hero" aria-labelledby="hero-title">
+      <div class="banner">
+        <div class="banner-figures" id="banner-figures"></div>
+        <p class="banner-cap" id="banner-caption"><span class="dot" aria-hidden="true"></span><span id="banner-caption-text"></span></p>
+      </div>
+      <div class="intro">
+        <h1 id="hero-title"><span class="line">사부작, 사부작</span> <strong class="line">맨날 뭐 하냐구요?</strong></h1>
+        <div class="intro-side">
+          <p>끝까지 해내는 중입니다.<br>AI 올인원 과정에서 쌓아 가는 작은 걸음들의 기록.</p>
+          <p class="intro-links">
+            <a class="btn primary" href="#projects">프로젝트 보기</a>
+            <a class="btn" href="#growth">성장 기록 보기</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <h2 class="label" id="about-title">ABOUT <span>사부작은요</span></h2>
+      <div class="about-head">
+        <figure class="profile">
+          <img id="profile-img" src="images/stage-2.webp" width="240" height="240" alt="사부작의 프로필 이미지, 달걀 캐릭터">
+          <figcaption id="profile-caption">사부작</figcaption>
+        </figure>
+        <p class="quote">정답을 찾는 사람에서,<br><strong class="hl">질문을 만들고 직접 풀어 내는</strong> 사람으로.</p>
+      </div>
+      <div class="cols">
+        <p>AI가 내놓는 답을 그대로 받아 적는 데서 멈추고 싶지 않았습니다.<br>남이 만든 답을 따라가기보다 내 생각에서 출발해 아이디어를 꺼내고,<br>설계하고, 끝까지 구현하는 사람이 되고 싶어 이 과정을 시작했습니다.</p>
+        <p>지금은 작은 결과물을 하나씩 쌓는 단계입니다.<br>터미널을 여는 일부터 퀴즈 게임, 그리고 이 페이지까지.<br>목표는 분명합니다.<br>내가 만든 서비스로 직접 일을 시작해 보는 것,<br>그리고 어디서든 제 몫을 해내는 사람이 되는 것.</p>
+      </div>
+    </section>
+
+    <!-- Growth -->
+    <section class="section wrap" id="growth" aria-labelledby="growth-title">
+      <h2 class="label" id="growth-title">GROWTH <span>성장 기록</span></h2>
+      <ol class="level-list" id="level-list"></ol>
+      <ul class="timeline">
+        <li><b>현재 미션</b><span>나를 소개하는 웹페이지</span></li>
+        <li><b>미션 1-2</b><span>버튼 누르면 화면이 스르륵 바뀌는 요즘 웹사이트 만들기</span></li>
+        <li><b>미션 2-1</b><span>나만의 용돈 기입장 프로그램 만들기</span></li>
+      </ul>
+    </section>
+
+    <!-- Skills -->
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <h2 class="label" id="skills-title">SKILLS <span>기술</span></h2>
+      <ul class="skill-list" id="skill-list"></ul>
+      <div class="skill-panel" id="skill-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 class="label" id="projects-title">PROJECTS <span>프로젝트</span></h2>
+      <ul class="chip-list" id="project-tabs" aria-label="프로젝트 구분"></ul>
+      <div class="project-panel" id="project-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-head">
+        <h2 class="label" id="contact-title">CONTACT <span>문의</span></h2>
+        <p class="contact-lead">궁금한 게 있다면<br>편하게 남겨 주세요.</p>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">이름 <em>필수</em></label>
+          <input id="f-name" name="name" type="text" autocomplete="off" required aria-required="true" aria-describedby="err-name">
+          <span class="field-error" id="err-name" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="f-email">이메일 <em>필수</em></label>
+          <input id="f-email" name="email" type="email" autocomplete="off" required aria-required="true" aria-describedby="err-email">
+          <span class="field-error" id="err-email" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="f-message">메시지 <em>필수</em></label>
+          <textarea id="f-message" name="message" rows="4" required aria-required="true" aria-describedby="err-message"></textarea>
+          <span class="field-error" id="err-message" role="alert"></span>
+        </div>
+        <button class="send" type="submit">보내기</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="info" id="footer-info">
+        <li><b>LEVEL</b><span id="info-level"></span></li>
+        <li><b>GITHUB</b><a href="https://github.com/dcome123" target="_blank" rel="noopener">github.com/dcome123</a></li>
+        <li><b>LOG</b><span>2026.12 첫 페이지 제작 중</span></li>
+        <li><b>NOTE</b><span>연습용 폼, 실제 전송 없음</span></li>
+      </ul>
+      <p class="copy">© 2026 SABUJAK</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
