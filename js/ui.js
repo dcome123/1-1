@@ -39,8 +39,11 @@ function renderScroll() {
 }
 
 function renderTheme() {
-  document.documentElement.setAttribute('data-theme', uiState.theme);
   const isDark = uiState.theme === 'dark';
+  // 1) data-theme 속성: CSS 변수([data-theme="dark"])를 바꿉니다.
+  document.documentElement.setAttribute('data-theme', uiState.theme);
+  // 2) 클래스 토글: body에 dark-mode 클래스를 붙였다 뗍니다. (classList.toggle)
+  document.body.classList.toggle('dark-mode', isDark);
   themeToggle.textContent = isDark ? '라이트 모드' : '다크 모드';
   themeToggle.setAttribute('aria-pressed', String(isDark));
 }

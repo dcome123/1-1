@@ -12,7 +12,7 @@ AI 올인원 과정에서 쌓아 가는 작은 걸음들을 기록하는 학습 
 
 | 데스크톱 | 모바일 | 다크 모드 |
 | --- | --- | --- |
-| ![데스크톱 화면](screenshots/desktop.png) | ![모바일 화면](screenshots/mobile.png) | ![다크 모드 화면](screenshots/dark.png) |
+| ![데스크톱 화면 (라이트)](screenshots/desktop.png) | ![모바일 화면](screenshots/mobile.png) | ![다크 모드 화면](screenshots/dark.png) |
 
 ## 사용 기술
 
@@ -45,7 +45,7 @@ AI 올인원 과정에서 쌓아 가는 작은 걸음들을 기록하는 학습 
 | 부드러운 스크롤 | 메뉴 링크와 맨 위로 버튼에서 부드럽게 이동 |
 | 맨 위로 버튼 | 스크롤이 **300px** 을 넘으면 표시 |
 | 내비게이션 배경 변경 | 스크롤이 **60px** 을 넘으면 배경과 그림자가 바뀜 |
-| 다크 모드 | 토글 버튼, `localStorage` 저장, 저장값이 없으면 `prefers-color-scheme` 사용 |
+| 다크 모드 | 토글 버튼, `data-theme` 속성과 `body`의 `dark-mode` 클래스(`classList.toggle`)를 함께 적용, `localStorage` 저장, 저장값이 없으면 `prefers-color-scheme` 사용 |
 | 스크롤 등장 효과 | `IntersectionObserver`, threshold **0.2** |
 | 프로필 이미지 | About 섹션에 현재 레벨의 달걀 캐릭터 표시 (얼굴 사진 대신 사용) |
 | hover 효과 | 버튼, 카드, 칩에 hover + transition, 카드에 box-shadow |

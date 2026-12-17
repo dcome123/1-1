@@ -29,7 +29,8 @@
 }
 
 /* ===== 변수 (다크) ===== */
-[data-theme="dark"] {
+[data-theme="dark"],
+body.dark-mode {
   --bg: #1C1C1A;
   --text: #ECEAE4;
   --sub: #B0ACA2;
