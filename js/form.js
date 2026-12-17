@@ -3,6 +3,7 @@
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// 입력 중에는 해당 칸의 오류만 지우고(input 이벤트), 제출할 때는 모든 칸을 한꺼번에 검사합니다(submit 이벤트).
 const formState = {
   values: { name: '', email: '', message: '' },
   errors: { name: '', email: '', message: '' },
@@ -75,4 +76,7 @@ contactForm.addEventListener('submit', (event) => {
   }
 });
 
-renderForm();
+// ---------- 시작 (app.js에서 호출) ----------
+function initForm() {
+  renderForm();
+}

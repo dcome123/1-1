@@ -1,6 +1,10 @@
 // 화면 공통 동작: 햄버거 메뉴, 스크롤 반응, 맨 위로 버튼, 다크 모드, 등장 효과
 // 흐름: 이벤트 → state 변경 → render
 
+// STATE(상태)를 한 객체에 모아 둔 이유
+// 1) 중앙 관리: 화면에 영향을 주는 값(메뉴, 스크롤, 테마)이 한곳에 있어 어디서 바뀌는지 바로 찾을 수 있습니다.
+// 2) 일관성: 이벤트 핸들러는 state만 바꾸고, DOM은 render 함수만 고칩니다. 같은 state면 항상 같은 화면이 나옵니다.
+// 3) 렌더 제어: render 함수가 state를 읽어 화면을 덮어쓰므로, 클래스를 여기저기서 직접 건드려 생기는 어긋남이 없습니다.
 const uiState = {
   menuOpen: false,
   scrolled: false,
@@ -118,9 +122,11 @@ function setupReveal() {
   });
 }
 
-// ---------- 시작 ----------
-uiState.theme = loadTheme();
-renderTheme();
-renderMenu();
-handleScroll();
-setupReveal();
+// ---------- 시작 (app.js에서 호출) ----------
+function initUi() {
+  uiState.theme = loadTheme();
+  renderTheme();
+  renderMenu();
+  handleScroll();
+  setupReveal();
+}

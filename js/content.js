@@ -28,6 +28,8 @@ const PROJECT_CARDS = {
 };
 
 // ---------- state ----------
+// 화면 내용에 영향을 주는 값(레벨, 선택한 기술, 선택한 탭, API 상태)을 한 객체에 모읍니다.
+// 이벤트 핸들러는 이 값만 바꾸고, 화면은 render 함수가 이 값을 읽어 다시 그립니다.
 const contentState = {
   level: CODYSSEY_LEVEL,
   skill: SKILLS[0].id,
@@ -181,6 +183,8 @@ function renderProjectPanel() {
 }
 
 // ---------- GitHub API ----------
+// 흐름: loading 상태로 바꾸고 그리기 → fetch → 성공이면 success/empty, 실패면 error로 바꾸고 다시 그리기
+// 응답이 정상(200번대)이 아니면 직접 오류를 던져 catch에서 한곳으로 처리합니다.
 async function loadRepos() {
   contentState.repos = { status: 'loading', items: [], message: '' };
   renderProjectPanel();
@@ -190,6 +194,7 @@ async function loadRepos() {
       throw new Error(`GitHub 응답 오류 (${response.status})`);
     }
     const data = await response.json();
+    // filter: 숨길 저장소를 뺀 배열 / map(repoCardHtml): 저장소 데이터를 카드 HTML 문자열로 변환(render에서)
     const items = (Array.isArray(data) ? data : []).filter(({ name }) => !HIDDEN_REPOS.includes(name));
     contentState.repos = { status: items.length ? 'success' : 'empty', items, message: '' };
   } catch (error) {
@@ -199,6 +204,11 @@ async function loadRepos() {
 }
 
 // ---------- 이벤트 → state ----------
+// addEventListener를 쓴 이유
+// - HTML(구조)과 JS(동작)를 분리합니다. HTML에 인라인 이벤트 속성을 쓰면 HTML 곳곳에 코드가 섞입니다.
+// - 이벤트 위임: 버튼이 render 때마다 다시 만들어지므로 버튼마다 달지 않고 부모(ul)에 한 번만 답니다.
+//   event.target.closest()로 눌린 버튼을 찾으면 버튼이 늘거나 바뀌어도 코드를 고치지 않아도 됩니다.
+// - 한 요소에 여러 핸들러를 붙일 수 있고, removeEventListener로 떼어 낼 수도 있어 유지보수가 쉽습니다.
 document.querySelector('#skill-list').addEventListener('click', (event) => {
   const button = event.target.closest('button[data-skill]');
   if (!button) {
@@ -227,11 +237,13 @@ document.querySelector('#project-panel').addEventListener('click', (event) => {
   }
 });
 
-// ---------- 시작 ----------
-renderBanner();
-renderProfile();
-renderLevels();
-renderFooterLevel();
-renderSkills();
-renderProjectTabs();
-renderProjectPanel();
+// ---------- 시작 (app.js에서 호출) ----------
+function initContent() {
+  renderBanner();
+  renderProfile();
+  renderLevels();
+  renderFooterLevel();
+  renderSkills();
+  renderProjectTabs();
+  renderProjectPanel();
+}
